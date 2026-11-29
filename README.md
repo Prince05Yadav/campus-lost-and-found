@@ -26,5 +26,7 @@ Shared data store: `js/data.js`. Entry point: `js/app.js`.
 2. Open `index.html` in a browser (or use the VS Code *Live Server* extension).
 
 ## Team
-- Prince Yadav (repository owner)
-- Add teammates' names here
+- Prince Yadav
+- Aayushi Kashyap
+- Shashank Kumar Verma
+- Anwesha Kumari Rajput
