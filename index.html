@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost &amp; Found</title>
+  <meta name="description" content="Report, search and return lost and found items on campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Student 4: Navbar & layout -->
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#browse"><span class="brand-mark" aria-hidden="true"></span>Campus Lost &amp; Found</a>
+      <nav aria-label="Main">
+        <button class="navbtn" data-view="browse">Browse items</button>
+        <button class="navbtn cta" data-view="report">Report an item</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-browse">
+      <div class="hero"><div class="wrap">
+        <h1>Lost something on campus? Check here first.</h1>
+        <p>Students post what they lost or found. Search, spot yours, and mark it returned.</p>
+        <dl class="summary" id="summary"></dl>
+      </div></div>
+
+      <div class="wrap">
+        <!-- Student 3: Search & filters -->
+        <form class="toolbar" role="search">
+          <label class="field grow"><span>Search</span><input id="q" type="search" placeholder="Name, place or description" autocomplete="off"></label>
+          <label class="field"><span>Category</span><select id="cat"><option value="all">All categories</option></select></label>
+          <div class="seg" role="group" aria-label="Report type">
+            <button type="button" data-type="all" aria-pressed="true">All</button>
+            <button type="button" data-type="lost" aria-pressed="false">Lost</button>
+            <button type="button" data-type="found" aria-pressed="false">Found</button>
+          </div>
+          <label class="check"><input type="checkbox" id="showReturned"> Show returned</label>
+        </form>
+        <p id="count" class="count" aria-live="polite"></p>
+        <!-- Student 2: Cards render here -->
+        <div id="cards" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <h2>Nothing matches yet</h2>
+          <p>Try another word or category, or <button class="link" data-view="report">report the item</button>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student 1: Report form -->
+    <section id="view-report" hidden>
+      <div class="wrap narrow">
+        <h2>Report an item</h2>
+        <p class="lead">Add as much detail as you can. Your contact details appear on the card so the owner can reach you.</p>
+        <form id="report-form" novalidate>
+          <fieldset class="typepick">
+            <legend>What happened?</legend>
+            <label><input type="radio" name="type" value="lost" checked><span>I lost something</span></label>
+            <label><input type="radio" name="type" value="found"><span>I found something</span></label>
+          </fieldset>
+          <div class="field"><label for="item">Item name</label>
+            <input id="item" name="item" autocomplete="off" aria-describedby="err-item"><p class="err" id="err-item"></p></div>
+          <div class="field"><label for="category">Category</label>
+            <select id="category" name="category" aria-describedby="err-category"><option value="">Choose a category</option></select><p class="err" id="err-category"></p></div>
+          <div class="field"><label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" maxlength="300" aria-describedby="err-description"></textarea><p class="err" id="err-description"></p></div>
+          <div class="field"><label for="location">Place lost or found</label>
+            <input id="location" name="location" autocomplete="off" aria-describedby="err-location"><p class="err" id="err-location"></p></div>
+          <div class="field"><label for="date">Date</label>
+            <input id="date" name="date" type="date" aria-describedby="err-date"><p class="err" id="err-date"></p></div>
+          <div class="field"><label for="contact">Email or phone</label>
+            <input id="contact" name="contact" autocomplete="off" aria-describedby="err-contact"><p class="err" id="err-contact"></p></div>
+          <div class="actions"><button class="btn primary" type="submit">Post report</button><button class="btn" type="reset">Clear form</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap">Campus Lost &amp; Found &middot; Frontend Development class project</div></footer>
+
+  <!-- Student 4: Confirmation popup & toast -->
+  <dialog id="confirm" aria-labelledby="c-title">
+    <form method="dialog">
+      <h2 id="c-title"></h2><p id="c-msg"></p>
+      <div class="actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" value="ok" id="c-ok">Confirm</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
